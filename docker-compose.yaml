@@ -233,16 +233,9 @@ services:
         condition: service_healthy
       clickhouse:
         condition: service_healthy
-      # - clickhouse
-      # - postgres
     networks:
       - dwh_network
     restart: always
-
-# dashboard_export_20260511T040202.zip
-# if [ -f /app/superset_import/dashboard_export_20260511T040202.zip ]; then
-#   superset import-dashboards -p /app/superset_import/dashboard_export_20260511T040202.zip -u $$ADMIN_USERNAME || true;
-# fi;
 
 
 
@@ -377,9 +370,6 @@ services:
 
   spark-worker-1:
     # image: andreper/spark-worker:latest
-    # image: bitnami/spark:3.5.1
-    # context: .
-    # dockerfile: dockerfile-spark/Dockerfile
     build:
       context: ./dockerfile-spark
       dockerfile: Dockerfile
@@ -400,9 +390,6 @@ services:
 
   spark-worker-2:
     # image: andreper/spark-worker:latest # 3.0.0 - был первоначально # можно попробовать bitnami/spark:3.5.1
-    # image: bitnami/spark:3.5.1
-    # context: .
-    # dockerfile: dockerfile-spark/Dockerfile
     build:
       context: ./dockerfile-spark
       dockerfile: Dockerfile
