@@ -9,7 +9,7 @@ x-airflow-common:
     # AIRFLOW_CONN_MINIO_S3=s3://minioadmin:minioadmin123@minio-1:9000
     # AIRFLOW_CONN_MINIO_S3: "aws://minioadmin:minioadmin123@/?endpoint_url=http%3A%2F%2Fminio-1%3A9000&region_name=ru-central1"
     AIRFLOW__CORE__FERNET_KEY: ''
-    AIRFLOW__WEBSERVER__SECRET_KEY: "8f5c7d1a4b8242dca6bdf0d2c7a49e2d8f9b1c3e5a7d6f8b9c0d1e2f3a4b5c6d" # ДОБАВИЛ
+    AIRFLOW__WEBSERVER__SECRET_KEY: "8f5c7d1a4b8242dca6bdf0d2c7a49e2d8f9b1c3e5a7d6f8b9c0d1e2f3a4b5c6d"
     AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
     AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
     AIRFLOW__SCHEDULER__MIN_FILE_PROCESS_INTERVAL: 20 
@@ -244,35 +244,6 @@ services:
 #   superset import-dashboards -p /app/superset_import/dashboard_export_20260511T040202.zip -u $$ADMIN_USERNAME || true;
 # fi;
 
-  mlflow-service:
-    image: ghcr.io/mlflow/mlflow:v2.15.1
-    environment:
-      MLFLOW_S3_ENDPOINT_URL: http://minio-1:9000
-      AWS_ACCESS_KEY_ID: minioadmin
-      AWS_SECRET_ACCESS_KEY: minioadmin123
-      AWS_DEFAULT_REGION: ru-central1
-      AWS_S3_FORCE_PATH_STYLE: "true"
-      # MLFLOW_S3_IGNORE_TLS: "true"  # если без HTTPS
-    command:
-      - bash
-      - -c
-      - |
-        pip install boto3 --quiet
-        mlflow server --host 0.0.0.0 \
-            --default-artifact-root s3://prod-mlflow/mlflow --serve-artifacts
-    expose:
-      - "5000"
-    ports:
-      - "5050:5000"
-    volumes:
-      - mlflow-data:/mlflow
-    depends_on:
-      minio-init:
-        condition: service_completed_successfully
-      minio-1:  # дополнительная зависимость от первой ноды
-        condition: service_healthy
-    networks:
-    - dwh_network
 
 
   minio-1:
@@ -457,7 +428,7 @@ volumes:
   minio-data-2:
   minio-data-3:
   minio-data-4:
-  mlflow-data:
+
 
 
 networks:
